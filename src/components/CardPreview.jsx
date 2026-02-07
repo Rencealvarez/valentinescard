@@ -19,7 +19,8 @@ const CardPreview = forwardRef(
       fontFamily,
       fontSize,
       textColor,
-      stickerStyle,
+      stickerMode,
+      selectedStickers,
     },
     ref,
   ) => {
@@ -29,13 +30,20 @@ const CardPreview = forwardRef(
       [templates, selectedTemplateId],
     )
 
-    // Map our logical font names to Tailwind / CSS classes
-    const fontClass =
-      fontFamily === 'romantic'
-        ? 'font-[\"Dancing_Script\",cursive]'
-        : fontFamily === 'handwritten'
-          ? 'font-[\"Comic_Neue\",cursive]'
-          : 'font-serif'
+    // Map our logical font names to CSS font-family
+    const fontClassMap = {
+      romantic: 'font-["Dancing_Script",cursive]',
+      greatVibes: 'font-["Great_Vibes",cursive]',
+      pacifico: 'font-["Pacifico",cursive]',
+      satisfy: 'font-["Satisfy",cursive]',
+      caveat: 'font-["Caveat",cursive]',
+      handwritten: 'font-["Comic_Neue",cursive]',
+      playfair: 'font-["Playfair_Display",serif]',
+      cormorant: 'font-["Cormorant_Garamond",serif]',
+      quicksand: 'font-["Quicksand",sans-serif]',
+      classic: 'font-serif',
+    }
+    const fontClass = fontClassMap[fontFamily] ?? fontClassMap.romantic
 
     return (
       <div className="w-full flex justify-center">
@@ -56,10 +64,14 @@ const CardPreview = forwardRef(
                 : {}),
             }}
           >
-            {/* Decorative elements (hearts / sparkles) */}
-            <DecorativeLayer
-              variant={stickerStyle === 'auto' ? template.id : stickerStyle}
-            />
+            {/* Decorative elements: auto = one template-based layer; custom = all selected stickers */}
+            {stickerMode === 'auto' && (
+              <DecorativeLayer variant={template.id} />
+            )}
+            {stickerMode === 'custom' &&
+              selectedStickers.map((id) => (
+                <DecorativeLayer key={id} variant={id} />
+              ))}
 
             {/* Card content */}
             <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4 py-4 md:px-8 md:py-6">

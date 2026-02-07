@@ -21,7 +21,8 @@ function App() {
   const [textColor, setTextColor] = useState('#ffffff')
   const [customBgStart, setCustomBgStart] = useState('#fb7185')
   const [customBgEnd, setCustomBgEnd] = useState('#f97316')
-  const [stickerStyle, setStickerStyle] = useState('auto') // auto = based on template
+  const [stickerMode, setStickerMode] = useState('auto') // 'auto' | 'none' | 'custom'
+  const [selectedStickers, setSelectedStickers] = useState([]) // e.g. ['hearts', 'roses'] when mode is 'custom'
 
   // Ref to the card preview DOM node for html2canvas
   const cardRef = useRef(null)
@@ -146,8 +147,10 @@ function App() {
               onChangeCustomBgStart={setCustomBgStart}
               customBgEnd={customBgEnd}
               onChangeCustomBgEnd={setCustomBgEnd}
-              stickerStyle={stickerStyle}
-              onChangeStickerStyle={setStickerStyle}
+              stickerMode={stickerMode}
+              onChangeStickerMode={setStickerMode}
+              selectedStickers={selectedStickers}
+              onChangeSelectedStickers={setSelectedStickers}
               fontFamily={fontFamily}
               onChangeFontFamily={setFontFamily}
               fontSize={fontSize}
@@ -179,7 +182,8 @@ function App() {
               fontFamily={fontFamily}
               fontSize={fontSize}
               textColor={textColor}
-              stickerStyle={stickerStyle}
+              stickerMode={stickerMode}
+              selectedStickers={selectedStickers}
             />
           </div>
         </div>

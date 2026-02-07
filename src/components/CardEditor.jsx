@@ -21,8 +21,10 @@ const CardEditor = ({
   onChangeCustomBgStart,
   customBgEnd,
   onChangeCustomBgEnd,
-  stickerStyle,
-  onChangeStickerStyle,
+  stickerMode,
+  onChangeStickerMode,
+  selectedStickers,
+  onChangeSelectedStickers,
   fontFamily,
   onChangeFontFamily,
   fontSize,
@@ -116,14 +118,38 @@ const CardEditor = ({
         onChangeTextColor={onChangeTextColor}
       />
 
-      {/* Sticker / emoji style */}
+      {/* Sticker / emoji style — multi-select: pick as many as you want */}
       <div className="space-y-1">
         <p className="text-sm font-semibold text-gray-700">
           Stickers &amp; Decorations
         </p>
+        <p className="text-xs text-gray-500 mb-1.5">
+          Choose &quot;Match Template&quot; or &quot;None&quot;, or pick any combination below — all selected will appear on the card.
+        </p>
         <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => onChangeStickerMode('auto')}
+            className={`rounded-full border px-3 py-1 text-[11px] transition-colors ${
+              stickerMode === 'auto'
+                ? 'border-rose-500 bg-rose-500 text-white'
+                : 'border-pink-200 bg-white text-rose-700 hover:border-rose-400 hover:bg-rose-50'
+            }`}
+          >
+            Match Template
+          </button>
+          <button
+            type="button"
+            onClick={() => onChangeStickerMode('none')}
+            className={`rounded-full border px-3 py-1 text-[11px] transition-colors ${
+              stickerMode === 'none'
+                ? 'border-rose-500 bg-rose-500 text-white'
+                : 'border-pink-200 bg-white text-rose-700 hover:border-rose-400 hover:bg-rose-50'
+            }`}
+          >
+            None
+          </button>
           {[
-            { id: 'auto', label: 'Match Template' },
             { id: 'hearts', label: 'Hearts 💕' },
             { id: 'roses', label: 'Roses 🌹' },
             { id: 'sparkles', label: 'Sparkles ✨' },
@@ -133,21 +159,32 @@ const CardEditor = ({
             { id: 'loveLetter', label: 'Love Letters 💌' },
             { id: 'teddy', label: 'Teddy 🧸' },
             { id: 'ring', label: 'Rings 💍' },
-            { id: 'none', label: 'None' },
-          ].map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              onClick={() => onChangeStickerStyle(opt.id)}
-              className={`rounded-full border px-3 py-1 text-[11px] transition-colors ${
-                stickerStyle === opt.id
-                  ? 'border-rose-500 bg-rose-500 text-white'
-                  : 'border-pink-200 bg-white text-rose-700 hover:border-rose-400 hover:bg-rose-50'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
+          ].map((opt) => {
+            const isSelected = stickerMode === 'custom' && selectedStickers.includes(opt.id)
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => {
+                  if (stickerMode !== 'custom') {
+                    onChangeStickerMode('custom')
+                    onChangeSelectedStickers([opt.id])
+                  } else if (selectedStickers.includes(opt.id)) {
+                    onChangeSelectedStickers(selectedStickers.filter((s) => s !== opt.id))
+                  } else {
+                    onChangeSelectedStickers([...selectedStickers, opt.id])
+                  }
+                }}
+                className={`rounded-full border px-3 py-1 text-[11px] transition-colors ${
+                  isSelected
+                    ? 'border-rose-500 bg-rose-500 text-white'
+                    : 'border-pink-200 bg-white text-rose-700 hover:border-rose-400 hover:bg-rose-50'
+                }`}
+              >
+                {opt.label}
+              </button>
+            )
+          })}
         </div>
       </div>
 

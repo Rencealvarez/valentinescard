@@ -25,9 +25,16 @@ const TextControls = ({
           onChange={(e) => onChangeFontFamily(e.target.value)}
           className="w-full rounded-lg border border-pink-200 bg-white px-2 py-1.5 text-sm focus:ring-2 focus:ring-rose-400 focus:border-rose-400"
         >
-          <option value="romantic">Romantic Script</option>
-          <option value="handwritten">Playful Handwritten</option>
-          <option value="classic">Classic Serif</option>
+          <option value="romantic">Romantic Script (Dancing Script)</option>
+          <option value="greatVibes">Elegant Script (Great Vibes)</option>
+          <option value="pacifico">Playful Script (Pacifico)</option>
+          <option value="satisfy">Casual Script (Satisfy)</option>
+          <option value="caveat">Handwritten (Caveat)</option>
+          <option value="handwritten">Playful (Comic Neue)</option>
+          <option value="playfair">Classic Serif (Playfair Display)</option>
+          <option value="cormorant">Elegant Serif (Cormorant Garamond)</option>
+          <option value="quicksand">Soft Rounded (Quicksand)</option>
+          <option value="classic">System Serif</option>
         </select>
       </div>
 
