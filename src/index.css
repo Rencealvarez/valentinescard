@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* Import some nice Google Fonts for romantic styles */
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Dancing+Script:wght@600;700&display=swap');
+
+/* Global body styling */
+body {
+  margin: 0;
+  /* Soft Valentine gradient background */
+  background:
+    radial-gradient(circle at top left, rgba(244, 114, 182, 0.35), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(248, 113, 113, 0.35), transparent 55%),
+    #fdf2f8; /* base pink */
+  color: #1f2937; /* Tailwind text-gray-800 */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+}
+
+/* Smooth card shadow similar to Tailwind's shadow-xl shadow-pink-200 */
+.card-shadow {
+  box-shadow: 0 20px 25px -5px rgba(251, 113, 133, 0.25),
+    0 10px 10px -5px rgba(251, 113, 133, 0.15);
+}
+
+/* Template backgrounds (use simple hex/rgb colors so html2canvas works) */
+.template-hearts {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fb7185, #ec4899, #f97316);
+}
+
+.template-roses {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #be123c, #e11d48, #fb7185);
+}
+
+.template-sunset {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fb7185, #f97316, #facc15);
+}
+
+.template-starry {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #f9a8d4 0, #7c3aed 40%, #1e293b 100%);
+}
+
+.template-chocolate {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #78350f, #b45309, #facc15);
+}
+
+.template-pastel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f9a8d4, #bfdbfe, #bbf7d0);
+}
+
+.template-minimal {
+  position: relative;
+  overflow: hidden;
+  background: #fef2f2;
+  border: 2px solid #fecaca;
+}
+
+.template-custom {
+  position: relative;
+  overflow: hidden;
+  background: #111827;
+}
